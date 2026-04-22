@@ -4,14 +4,14 @@ services:
     image: api-sri:latest
     container_name: api-sri
     ports:
-      - "3000:3000"
+      - "3002:3002"
     env_file:
       - .env
     environment:
       - PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome-stable
       - NODE_ENV=production
-      - PORT=3000
+      - PORT=3002
     volumes:
       - ./user_data:/app/user_data
     shm_size: '1gb'
