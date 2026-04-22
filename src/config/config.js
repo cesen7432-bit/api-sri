@@ -2,10 +2,7 @@ export const config = {
     server: {
         port: process.env.PORT || 3000,
         cors: {
-            origin: process.env.CORS_ORIGIN
-                ? process.env.CORS_ORIGIN.split(',')
-                : ['http://localhost:3000', 'http://172.20.1.105'],
-            credentials: true,
+            origin: '*',
         },
     },
     puppeteer: {
