@@ -11,6 +11,7 @@ import SRIRoutes from './routes/SRIRoutes.js';
 const app = express();
 const port = config.server.port;
 
+app.options('*', cors(config.server.cors));
 app.use(cors(config.server.cors));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
