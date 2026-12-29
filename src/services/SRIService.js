@@ -45,13 +45,10 @@ export class SRIService {
     static async #fetchData(browser, ruc) {
         const page = await PuppeteerHelper.createPage(browser);
         try {
+            // Solo el idioma: Chrome reciente rechaza las peticiones (ERR_INVALID_ARGUMENT)
+            // si se fuerzan Origin, Referer, Connection, etc. El navegador ya los envía.
             await page.setExtraHTTPHeaders({
-                'Accept': 'application/json, text/plain, */*',
                 'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
-                'Referer': 'https://srienlinea.sri.gob.ec/',
-                'Origin': 'https://srienlinea.sri.gob.ec/',
-                'Accept-Encoding': 'gzip, deflate, br',
-                'Connection': 'keep-alive',
             });
             await page.goto(config.urls.sri.base, { waitUntil: 'networkidle2', timeout: 30000 });
             const taxPayerData = await SRIService.#getTaxPayerData(page, ruc);
