@@ -34,12 +34,7 @@ function validatePublicEntity(ruc) {
     return computed === verifier && parseInt(ruc.substring(9)) >= 1;
 }
 
+// Sin dígito verificador: el SRI emite RUC de sociedades que no cumplen el módulo 11.
 function validatePrivateEntity(ruc) {
-    const coefficients = [4, 3, 2, 7, 6, 5, 4, 3, 2];
-    const verifier = parseInt(ruc[9]);
-    const sum = coefficients.reduce((acc, coeff, i) => acc + parseInt(ruc[i]) * coeff, 0);
-    let computed = 11 - (sum % 11);
-    if (computed === 11) computed = 0;
-    if (computed === 10) return false;
-    return computed === verifier && parseInt(ruc.substring(10)) >= 1;
+    return parseInt(ruc.substring(10)) >= 1;
 }
